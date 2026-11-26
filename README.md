@@ -17,7 +17,6 @@ Optional tweaks go **below** the import line, for example:
 ```css
 :root {
   --custom-osd-tint: 0;      /* player bar: 0 = transparent, 0.69 = original Abyss */
-  --abn-detail-dim: .86;     /* how dark the backdrop is behind item pages */
   --nb-hero-count: 10;       /* number of carousel titles, 0 = no carousel */
 }
 ```

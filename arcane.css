@@ -2811,7 +2811,6 @@ html[data-theme="dark"] .MuiDrawer-root *,
   --nb-radius: 16px;
   --nb-ease: cubic-bezier(.2,.8,.2,1);
   --nb-font: "Google Sans", sans-serif;
-  --abn-detail-dim: .86;   /* how dark the backdrop is behind item-page content */
 
   /* Accent: monochrome, matching Abyss. See the THEME KNOBS block at the top
      of the file to switch to Nebula's violet -> cyan. */
@@ -2844,15 +2843,15 @@ body::before {
    B2. Item detail page — layout and typography
    --------------------------------------------------------------------- */
 .detailPagePrimaryContainer, .detailPageSecondaryContainer { background: transparent !important; }
-/* Item pages: dim the page backdrop evenly, and fade the ribbon (year / Play row) into exactly
-   the same dim level. The banner and the page backdrop are the same fixed-position image, so the
-   ribbon now blends into the page instead of ending in a hard black edge. */
-body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop {
-  background: rgba(16,16,16,var(--abn-detail-dim)) !important;
+/* Item pages, seamless header: the banner image itself fades out towards its bottom edge, and the
+   ribbon (year / Play row) has no background of its own. Nothing draws an edge, so there is no
+   line, whatever image the page background happens to show. */
+body:has(.itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop { background: rgba(16,16,16,.86) !important; }
+.itemDetailPage .itemBackdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0,0,0,.55) 70%, transparent 100%) !important;
+          mask-image: linear-gradient(to bottom, #000 35%, rgba(0,0,0,.55) 70%, transparent 100%) !important;
 }
-.layout-desktop .detailRibbon {
-  background: linear-gradient(to bottom, rgba(16,16,16,0), rgba(16,16,16,var(--abn-detail-dim))) !important;
-}
+.detailRibbon, .layout-desktop .detailRibbon, .layout-mobile .detailRibbon { background: transparent !important; }
 .layout-desktop .detailRibbon .itemName, .layout-desktop .detailRibbon .parentName,
 .layout-desktop .detailRibbon .itemMiscInfo { text-shadow: 0 1px 8px rgba(0,0,0,.7); }
 .itemDetailPage .itemName, .itemDetailPage .parentName { font-weight: 700 !important; letter-spacing: -.02em; }
@@ -3180,6 +3179,15 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   background-color: rgba(var(--abyss-accent, 245,245,247), .8) !important; color: #000 !important;
 }
 .vertical-list .listItem.listItem-largeImage:hover .playstatebutton-icon-played { color: #000 !important; }
+/* Watched tick on the episode image: identical whether hovered or not */
+.vertical-list .listItem.listItem-largeImage .playedIndicator,
+.vertical-list .listItem.listItem-largeImage:hover .playedIndicator,
+.vertical-list .listItem.listItem-largeImage:hover .listItem-content .playedIndicator {
+  background: rgb(var(--abyss-accent, 245,245,247)) !important; color: #121212 !important;
+}
+.vertical-list .listItem.listItem-largeImage .playedIndicator .indicatorIcon,
+.vertical-list .listItem.listItem-largeImage:hover .playedIndicator .indicatorIcon { color: #121212 !important; }
+.vertical-list .listItem.listItem-largeImage:hover .countIndicator { background: rgba(var(--abyss-accent, 245,245,247),.8) !important; color: #121212 !important; }
 /* The whole card opens the episode (needs the theme script) */
 .itemDetailPage .vertical-list .listItem.listItem-largeImage.abn-clickable { cursor: pointer; }
 /* Watched episodes: image slightly dimmed (delete this rule to turn it off) */
@@ -3197,7 +3205,6 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   .layout-desktop .mainDetailButtons { width: 100%; justify-content: flex-start; margin-top: .5em; }
 }
 @media (max-width: 700px) {
-  .layout-mobile .detailRibbon { background: linear-gradient(to bottom, rgba(16,16,16,0), var(--nb-bg) 40%) !important; }
   .layout-mobile .itemName, .layout-mobile h1.itemName, .layout-mobile h1.parentName { font-size: 1.6em !important; text-align: center; }
   .layout-mobile .itemMiscInfo { justify-content: center; }
   .layout-mobile .mainDetailButtons { justify-content: center; margin-top: .6em; }
