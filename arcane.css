@@ -1,13 +1,12 @@
 /* =====================================================================
-   Abyss x Nebula — custom Jellyfin theme for Siddharth
-   Base: Abyss by AumGupta (MIT) @2f80917 — overall look, header, icons,
-         settings, cards, player layout, detail-page action buttons.
-   Plus: Nebula by nemesbak (MIT) @4d897f2 — item detail page, episode cards,
+   Arcane — a Jellyfin theme by Siddharth Sajan
+   https://github.com/SidSajan/arcane
+   Built on Abyss by AumGupta (MIT) @2f80917 — overall look, header, icons,
+         settings, cards, player layout, detail-page action buttons —
+   and Nebula by nemesbak (MIT) @4d897f2 — item detail page, episode cards,
          home background (no blur) and the featured carousel styles.
-   Changes: player bar made transparent, Nebula's "Watched" badge dropped,
-            Spanish strings translated. Theme knobs are at the very bottom.
-   Pair with abyss-nebula.js (carousel, track dropdowns, clickable episode cards).
-   Paste the whole file into Dashboard -> Branding -> Custom CSS.
+   Theme knobs are at the very bottom.
+   Pair with arcane.js (carousel, track dropdowns, clickable episode cards).
    ===================================================================== */
 
 /* PART A — Abyss */

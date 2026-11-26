@@ -1,4 +1,4 @@
-/* Abyss x Nebula — theme script for Jellyfin.
+/* Arcane — theme script for Jellyfin. https://github.com/SidSajan/arcane
    1. Featured carousel on the home page (adapted from Nebula's nebula-home.js by nemesbak, MIT, @4d897f2):
       all text in English; every backdrop/logo is test-loaded first, so no blank slides.
    2. Audio / subtitle / version tiles: full track names + a themed dropdown in every browser.
@@ -7,7 +7,7 @@
    Reads the Jellyfin API with the signed-in user's session only. Nothing is sent anywhere else. */
 (function () {
   'use strict';
-  if (window.__abyssNebula) return; window.__abyssNebula = true;
+  if (window.__arcaneTheme) return; window.__arcaneTheme = true;
   /* The Jellyfin iOS app (WKWebView) can get stuck in a reload loop with the carousel, so skip it there. */
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
@@ -214,7 +214,7 @@
   function dashboardCss() {
     if (!/^#\/dashboard|^#\/(users|libraries|plugins|tasks|devices|activity|logs|playback|networking|branding|apikeys|livetv\/)/i.test(location.hash.replace('#!', '#'))) return;
     if (cssRequested || document.getElementById('nbPanelCss')) return;
-    var present = Array.prototype.some.call(document.querySelectorAll('style'), function (s) { return s.id !== 'nbPanelCss' && s.textContent.indexOf('Abyss x Nebula') >= 0; });
+    var present = Array.prototype.some.call(document.querySelectorAll('style'), function (s) { return s.id !== 'nbPanelCss' && /arcane/i.test(s.textContent); });
     if (present) return;
     cssRequested = true;
     fetch(api().getUrl('Branding/Css')).then(function (r) { return r.text(); }).then(function (t) {
