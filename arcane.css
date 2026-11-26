@@ -3323,6 +3323,18 @@ header.MuiAppBar-root>.MuiToolbar-root>.MuiStack-root:first-of-type {
   max-width: calc(100% - 16rem);
 }
 
+/* Admin dashboard: its sidebar is docked in a fixed 240px column, with the page laid out beside it.
+   Abyss sizes every drawer at 42vw (meant for the pop-out menu), which covered the dashboard.
+   Keep the floating Abyss look, but fit it inside that column. The pop-out menu is unchanged. */
+html[data-theme="dark"] .MuiDrawer-docked .MuiDrawer-paper {
+  width: 216px !important; min-width: 0 !important; max-width: 216px !important;
+  left: 12px !important; top: 12px !important; bottom: 12px !important; height: auto !important;
+  padding: 12px 0 4.2rem !important; border-radius: 24px !important; box-sizing: border-box !important;
+}
+html[data-theme="dark"] .MuiDrawer-docked .MuiDrawer-paper .MuiListItemText-root .MuiTypography-root {
+  white-space: normal; overflow-wrap: anywhere;
+}
+
 /* =====================================================================
    PART D — THEME KNOBS. Edit these values; they override everything above.
    ===================================================================== */
